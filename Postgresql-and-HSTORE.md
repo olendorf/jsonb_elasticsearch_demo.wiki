@@ -1,6 +1,6 @@
 Cloud 9 sets you up with Sqlite by default and it takes a little work to get Postgresql up and running there. I found [this tutorial](https://github.com/Aerogami/guides/wiki/Cloud9-workspace-setup-with-Rails-and-Postgresql) and modify it only slightly here. Pretty sure this could and should be scripted?
 
-create a new branch (the issue reference is optional)
+Create a new branch (the issue reference is optional)
 ```bash
     $ git checkout -b postgresql-#1
 ```
