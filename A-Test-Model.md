@@ -63,3 +63,5 @@ Open up the rails console `bundle exec rails c` and create an instance. You shou
        (3.5ms)  COMMIT
      => true 
 ```
+
+If you got something like this, so far so good, we know our basic Postgresql is working. Now lets test our RSpec further. Open `spec/models/chuck_norris_spec.rb` and make it look like this. We'll create one passing test and one failing test.
