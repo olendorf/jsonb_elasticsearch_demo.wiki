@@ -214,3 +214,5 @@ Don't forget to commit, push, merge and pull.
     $ git pull origin develop
     $ git branch -D hstore-kungu-#4
 ```
+
+> NOTE: I have had issues where I get an error something like NameError: uninitialized constant Schemas::ChuckNorrisKungfu. The fix is actually just to stop spring `spring stop` and then run RSpec again `spring rspec`. Spring keeps Rails preloaded and fails to restart sometimes when it should?
