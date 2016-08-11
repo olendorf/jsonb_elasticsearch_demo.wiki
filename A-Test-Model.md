@@ -113,3 +113,17 @@ In your terminal do the following
         
         # -> rspec ./spec/models/chuck_norris_spec.rb:5 # ChuckNorris should not respond to #knockouts
 ```
+
+Well add HSTORe on a separate branch. Commit, push, merge and pull.
+
+```bash
+    $ git add -A
+    $ git commit -m "added kickass ChuckNorris test model"
+    $ git push origin chuck-norris-#3
+
+    # Create pull request and merge on Github
+
+    $ git checkout develop
+    $ git pull origin develop
+    $ git branch -D chuck-norris-#3     # If you dare
+```
