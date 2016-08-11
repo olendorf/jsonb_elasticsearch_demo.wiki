@@ -122,3 +122,52 @@ Edit the file too look like this.
       end
     end
 ```
+
+If we play with it in our rails console we see its working as expected and the Virtus gem even made interaction easier.
+```ruby
+    2.3.0 :001 > charles = ChuckNorris.new
+     => #<ChuckNorris id: nil, created_at: nil, updated_at: nil, kungfu: #<Schemas::ChuckNorrisKungfu:0x007f58c00076f0 @fact=nil, @knockouts=nil>> 
+
+    2.3.0 :002 > charles.kungfu = {fact: Faker::ChuckNorris.fact, knockouts: rand(1..20)}
+     => {:fact=>"Chuck Norris can unit test an entire application with a single assert.", :knockouts=>1} 
+
+    2.3.0 :003 > charles.save
+       (0.5ms)  BEGIN
+      SQL (1.5ms)  INSERT INTO "chuck_norrises" ("kungfu", "created_at", "updated_at") VALUES ($1, $2, $3) RETURNING "id"  [["kungfu", "\"fact\"=>\"Chuck Norris can unit test an entire application with a single assert.\", \"knockouts\"=>\"1\""], ["created_at", "2016-08-11 19:48:24.595899"], ["updated_at", "2016-08-11 19:48:24.595899"]]
+       (4.5ms)  COMMIT
+     => true 
+
+    2.3.0 :004 > charles.reload
+      ChuckNorris Load (0.7ms)  SELECT  "chuck_norrises".* FROM "chuck_norrises" WHERE "chuck_norrises"."id" = $1 LIMIT 1  [["id", 4]]
+     => #<ChuckNorris id: 4, created_at: "2016-08-11 19:48:24", updated_at: "2016-08-11 19:48:24", kungfu: #<Schemas::ChuckNorrisKungfu:0x00000007927730 @fact="Chuck Norris can unit test an entire application with a single assert.", @knockouts=1>> 
+
+    2.3.0 :005 > charles.kungfu.fact
+     => "Chuck Norris can unit test an entire application with a single assert." 
+
+    2.3.0 :006 > charles.kungfu.fact.class.name
+     => "String" 
+
+    2.3.0 :007 > charles.kungfu.knockouts
+     => 1 
+
+    2.3.0 :008 > charles.kungfu.knockouts.class.name
+     => "Fixnum"   # Integers are as expected.
+
+    # We can easily and tranparently work with the hstore
+    2.3.0 :009 > charles.kungfu.knockouts = 42
+     => 42 
+
+    2.3.0 :010 > charles.save
+       (0.3ms)  BEGIN
+      SQL (0.4ms)  UPDATE "chuck_norrises" SET "kungfu" = $1, "updated_at" = $2 WHERE "chuck_norrises"."id" = $3  [["kungfu", "\"fact\"=>\"Chuck Norris can unit test an entire application with a single assert.\", \"knockouts\"=>\"42\""], ["updated_at", "2016-08-11 19:49:15.355686"], ["id", 4]]
+       (3.9ms)  COMMIT
+     => true 
+
+    2.3.0 :011 > charles.reload
+      ChuckNorris Load (0.6ms)  SELECT  "chuck_norrises".* FROM "chuck_norrises" WHERE "chuck_norrises"."id" = $1 LIMIT 1  [["id", 4]]
+     => #<ChuckNorris id: 4, created_at: "2016-08-11 19:48:24", updated_at: "2016-08-11 19:49:15", kungfu: #<Schemas::ChuckNorrisKungfu:0x00000007ae63f0 @fact="Chuck Norris can unit test an entire application with a single assert.", @knockouts=42>> 
+
+    2.3.0 :012 > charles.kungfu.knockouts
+     => 42             ## WHHHATTCHAAA!!!
+
+```
