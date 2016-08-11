@@ -47,6 +47,7 @@ Set up your branches and prepare for a good workflow. I also use [waffle.io](htt
 Go to Github, click the **_branch_** button to get to the branch management page. Change your default branch to **develop**. If you are working on a team, I also recommend protecting your master and develop branch.
 
 ## Step 3 - Set up Postgres with HSTORE
+
 Cloud 9 sets you up with Sqlite by default and it takes a little work to get Postgresql up and running there. I found [this tutorial](https://github.com/Aerogami/guides/wiki/Cloud9-workspace-setup-with-Rails-and-Postgresql) and modify it only slightly here. Pretty sure this could and should be scripted?
 
 create a new branch (the issue reference is optional)
@@ -177,4 +178,11 @@ In your terminal (no need to connect to Postgresql)
     # -> CREATE EXTENSION
 ```
 
+## Step 4 - Sanity Test
+
+We did a lot, so lets create a quick model to make sure its all working. In your terminal 
+
+```bash
+    $ rails g model ChuckNorris fact:text knockouts:integer
+```
 
