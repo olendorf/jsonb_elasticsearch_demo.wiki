@@ -128,4 +128,19 @@ In your terminal (no need to connect to Postgresql)
     # -> CREATE EXTENSION
 ```
 
-That should be it. I install Rspec first, but you could create a test model now to test it.
+That should be it. I install Rspec first, but you could create a test model now to test it. But you should at least commit and push your changes.
+
+```bash
+    # Assumes you are on the postgresql-#1 branch
+    $ git add -A
+    $ git commit -m "postgresql and hstore added"
+    $ git push origin postgresql-#1 
+```
+
+This will create the ability to submit a merge request on Github. Go there and create a **pull request**. Then merge it as allowed by your team. The merge will put all your changes into the **_develop_** branch. Don't forget to do the following.
+
+```bash
+    $ git checkout develop  
+    $ git pull origin develop
+    $ git branch -D postgresql-#1      # its not needed anymore
+```
