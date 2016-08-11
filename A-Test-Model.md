@@ -1,4 +1,16 @@
-If you have done the previous steps, you've done a lot, with precious little testing. Just to make sure the entire thing is working, and to provide an example for further tests lets make a simple test model. We'll be using the Faker gem's ChuckNorris class, just because its fun. First we'll generate a model. Rails is a little too clever here. It will attempt to singularize ChuckNorris to ChuckNorri. We need to change the inflector. Edit `config/initializers/inflections.rb` to look like this.
+If you have done the previous steps, you've done a lot, with precious little testing. Just to make sure the entire thing is working, and to provide an example for further tests lets make a simple test model. We'll be using the Faker gem's ChuckNorris class, just because its fun. 
+
+We'll set up a new branch for this. 
+
+```bash
+    $ git checkout -b chuck-norris-#3
+    $ git push origin chuck-norris-#3    # If you are using waffle and their automated tracking.
+```
+
+
+First we'll generate a model but Rails is a little too clever here. It will attempt to singularize ChuckNorris to ChuckNorri. We need to change the inflector. Edit `config/initializers/inflections.rb` to look like this.
+
+
 
 ```ruby
     # Be sure to restart your server when you modify this file.
@@ -65,3 +77,12 @@ Open up the rails console `bundle exec rails c` and create an instance. You shou
 ```
 
 If you got something like this, so far so good, we know our basic Postgresql is working. Now lets test our RSpec further. Open `spec/models/chuck_norris_spec.rb` and make it look like this. We'll create one passing test and one failing test.
+
+```ruby
+    require 'rails_helper'                            
+
+    RSpec.describe ChuckNorris, type: :model do
+        it { should respond_to :fact }                # Passing test
+        it { should_not respond_to :knockouts }       # Failing test
+    end
+```
