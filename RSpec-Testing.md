@@ -1,4 +1,14 @@
-RSpec is a widely used, and well documented automated testing framework. The latest versions also have Cucumber like feature testing as well. I install here with Guard as well, although I admittedly find Guard a bit finicky and use it less and less these days. I also use FactoryGirl and Faker extensively so we'll install those. Make the following edits to your Gemfile.
+RSpec is a widely used, and well documented automated testing framework. The latest versions also have Cucumber like feature testing as well. I install here with Guard as well, although I admittedly find Guard a bit finicky and use it less and less these days. I also use FactoryGirl and Faker extensively so we'll install those. 
+
+First, do our due versioning diligence.
+
+```bash
+    # The '#2' references an issue number. Optional, but should match your 
+    # actual issue numbers. 
+    $ git checkout -b testing-framework-#2         
+```
+
+Add the following to your Gemfile.
 
 ```ruby
     group :test do
@@ -30,3 +40,7 @@ RSpec is a widely used, and well documented automated testing framework. The lat
     end
 ```
 
+In your terminal run the following.
+
+```bash
+    $ bundle install
