@@ -36,3 +36,30 @@ Then use the Rails model generator.
     #    -> 0.0144s
     # == 20160811171846 CreateChuckNorrises: migrated (0.0145s) =====================
 ```
+
+I hate how the factory gets named. Whenever I have both the model and the factory open, I get them confused so I rename the factory. If you want, in the terminal `mv spec/factories/chuck_norrises.rb spec/factories/chuck_norrises_factory.rb`.  I like to use [FactoryGirl](http://www.rubydoc.info/gems/factory_girl/file/GETTING_STARTED.md) to instantiate models for testing and I like to generate fake data using [Faker](https://github.com/stympy/faker). Using random data can sometimes lead to difficult to find bugs, but on the other hand, they are usually bugs I wouldn't have found until production.
+
+Open up `spec/factories/chuck_norrises_factory.rb` and make it look like this.
+
+```ruby
+    FactoryGirl.define do
+      factory :chuck_norris do
+        fact { Faker::ChuckNorris.fact }
+        knockouts { rand(0..20) }
+      end
+    end
+```
+
+Open up the rails console `bundle exec rails c` and create an instance. You should get something like this.
+
+```ruby
+    2.3.0 :001 > c = FactoryGirl.build :chuck_norris
+     => #<ChuckNorris id: nil, fact: "Chuck Norris' keyboard doesn't have a F1 key, the ...", knockouts: 0, created_at: nil, updated_at: nil> 
+    2.3.0 :002 > c.valid?
+     => true 
+    2.3.0 :003 > c.save
+       (0.2ms)  BEGIN
+      SQL (0.6ms)  INSERT INTO "chuck_norrises" ("fact", "knockouts", "created_at", "updated_at") VALUES ($1, $2, $3, $4) RETURNING "id"  [["fact", "Chuck Norris' keyboard doesn't have a F1 key, the computer asks him for help."], ["knockouts", 0], ["created_at", "2016-08-11 17:38:32.925078"], ["updated_at", "2016-08-11 17:38:32.925078"]]
+       (3.5ms)  COMMIT
+     => true 
+```
