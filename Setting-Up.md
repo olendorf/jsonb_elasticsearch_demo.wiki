@@ -25,8 +25,8 @@ Initialize your repository
 Set up the remote and sync the two repos
 
 ```bash
-    # Get the URI for your repository by clicking the Clone or Download button and copying the URI to your clipboard.
-    # Owner name and project name will vary.
+    # Get the URI for your repository by clicking the Clone or Download button and 
+    # copying the URI to your clipboard. Owner name and project name will vary.
     $ git remote add origin git@github.com:owner_name/project_name.git
 
     # Gets the .gitignore, license and README from Github
