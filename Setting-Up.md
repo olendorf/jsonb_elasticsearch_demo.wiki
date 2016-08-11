@@ -119,5 +119,19 @@ In your terminal type `$ pgstart`, you should see something like
    ...done.
 ```
 
+No we need to create a database user with these credentials.
+
+```bash
+    $ sudo sudo -u postgres psql      # You need the two sudos
+```
+
+In Postgresql...
+
+```pgsql
+    postgres=# CREATE USER username SUPERUSER PASSWORD 'password';
+    # -> CREATE ROLE
+    postgres=# \q
+```
+
 
 
