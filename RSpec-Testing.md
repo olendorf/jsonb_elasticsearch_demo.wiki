@@ -194,3 +194,19 @@ A simple sanity test. In the terminal do the following.
     #  Finished in 0.00095 seconds (files took 0.15476 seconds to load)
     # 0 examples, 0 failures
 ```
+
+Do our proper versioning.
+
+```bash
+    $ git add -A
+    $ git commit -m "testing framework added"
+    $ git push origin testing-framework-#2 
+```
+
+Then go to github and submit your pull request. As an admin, do the merge and go ahead and delete that branch. All your changes are on develop, so pull those back into your local repo.
+
+```bash
+    $ git checkout develop
+    $ git pull origin develop
+    $ git branch -D testing-framework-#2 
+```
