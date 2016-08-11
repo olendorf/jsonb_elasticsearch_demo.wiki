@@ -86,3 +86,30 @@ If you got something like this, so far so good, we know our basic Postgresql is 
         it { should_not respond_to :knockouts }       # Failing test
     end
 ```
+
+In your terminal do the following
+
+```bash
+        $ spring rspec
+        # -> Running via Spring preloader in process 6217
+        # -> Running via Spring preloader in process 6225
+        # -> ChuckNorris
+        #       should respond to #fact
+        #       should not respond to #knockouts (FAILED - 1)
+        
+        # -> Failures:
+        
+        # ->  1) ChuckNorris should not respond to #knockouts
+        # ->      Failure/Error: it { should_not respond_to :knockouts }
+        # ->        expected #<ChuckNorris id: nil, fact: nil, knockouts: nil, created_at: nil, updated_at: nil> not to respond to :knockouts
+        # ->      # ./spec/models/chuck_norris_spec.rb:5:in `block (2 levels) in <top (required)>'
+        # ->      # /usr/local/rvm/gems/ruby-2.3.0/gems/spring-commands-rspec-1.0.4/lib/spring/commands/rspec.rb:18:in `call'
+        # ->      # -e:1:in `<main>'
+        
+        # -> Finished in 0.06281 seconds (files took 4.07 seconds to load)
+        # -> 2 examples, 1 failure
+        
+        # -> Failed examples:
+        
+        # -> rspec ./spec/models/chuck_norris_spec.rb:5 # ChuckNorris should not respond to #knockouts
+```
