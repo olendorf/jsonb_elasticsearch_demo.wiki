@@ -127,3 +127,5 @@ In your terminal (no need to connect to Postgresql)
     $ psql template1 -c 'create extension hstore;'
     # -> CREATE EXTENSION
 ```
+
+That should be it. I install Rspec first, but you could create a test model now to test it.
