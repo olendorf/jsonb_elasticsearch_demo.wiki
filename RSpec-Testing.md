@@ -182,3 +182,15 @@ As instructed in the comments, open `rspec\rails_helper.rb` and comment out the 
       # instead of true.
       # config.use_transactional_fixtures = true
 ```
+
+A simple sanity test. In the terminal do the following.
+
+```bash
+    spring rspec
+    # -> Running via Spring preloader in process 5662
+    #    No examples found.
+
+
+    #  Finished in 0.00095 seconds (files took 0.15476 seconds to load)
+    # 0 examples, 0 failures
+```
