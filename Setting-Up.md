@@ -70,8 +70,7 @@ edit your Gemfile, removing `sqlite3` and adding `pg`.
 
 In your terminal `$ bundle install`
 
-Edit your database.yml
-
+Edit your database.yml. This assumes you will be using environmental variables for your credentials, which is more secure.
 ```yml
     ##
     # Allow more secure way of handling credentials as environmental variables
@@ -99,4 +98,17 @@ Edit your database.yml
       <<: *default
       database: app_production
 ```
+
+Edit your `~/.profile` by typing this in your terminal. Also add aliases for stopping and starting the database.
+```bash
+   # User appropriate username and password.
+   $ echo "export USERNAME=username" >> ~/.profile
+   $ echo "export USERNAME=password" >> ~/.profile
+   $ source ~/.profile
+
+   # Cloud 9 free version stops your db after you are off for a bit. This is very handy.
+   $ echo 'alias pgstart="sudo service postgresql start"' >> ~/.bashrc
+   $ echo 'alias pgstop="sudo service postgresql stop"' >> ~/.bashrc
+   $ source ~/.bashrc
+end
 
