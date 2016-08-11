@@ -183,6 +183,15 @@ As instructed in the comments, open `rspec\rails_helper.rb` and comment out the 
       # config.use_transactional_fixtures = true
 ```
 
+You can change your output a variety of ways. The default is a bunch of green dots for passing tests and red Fs for failing tests. I prefer my tests printed out in documentation format. To do this open `.rspec` and make it look
+like this.
+
+```bash
+    --color
+    --format documentation
+    --require spec_helper
+```
+
 A simple sanity test. In the terminal do the following.
 
 ```bash
