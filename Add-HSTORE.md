@@ -66,3 +66,59 @@ Save, then in the terminal run the migration and test.
     $ spring rspec           # all green
 ```
 
+If we play with it a little, it all seems to be working, but there is a little gotcha. Open up your rails console and follow along.
+
+```ruby
+    2.3.0 :001 > c = ChuckNorris.new
+     => #<ChuckNorris id: nil, created_at: nil, updated_at: nil, kungfu: nil> 
+
+    2.3.0 :002 > c.kungfu = { fact: Faker::ChuckNorris.fact, knockouts: rand(1..20)}
+     => {:fact=>"Chuck Norris rewrote the Google search engine from scratch.", :knockouts=>2} 
+
+    2.3.0 :003 > c.save
+       (0.3ms)  BEGIN
+      SQL (1.7ms)  INSERT INTO "chuck_norrises" ("kungfu", "created_at", "updated_at") VALUES ($1, $2, $3) RETURNING "id"  [["kungfu", "\"fact\"=>\"Chuck Norris rewrote the Google search engine from scratch.\", \"knockouts\"=>\"2\""], ["created_at", "2016-08-11 19:02:22.051247"], ["updated_at", "2016-08-11 19:02:22.051247"]]
+       (3.4ms)  COMMIT
+     => true 
+
+    2.3.0 :005 > c.kungfu
+     => {"fact"=>"Chuck Norris rewrote the Google search engine from scratch.", "knockouts"=>"2"} 
+
+    2.3.0 :006 > c.kungfu['fact']
+     => "Chuck Norris rewrote the Google search engine from scratch." 
+
+    # Our integer is a STRING!
+    2.3.0 :007 > c.kungfu['knockouts'].class.name
+     => "String"   
+
+```
+
+Our integer, was converted to a string. Also, Elasticsearch, because it is dynamically typed can make errors. Although one of the advantages of Elasticsearch is that it doesn't require a schema like Solr, it really needs some sort of schema. The [**_Virtus_** gem](https://github.com/solnic/virtus) can help.
+
+Add `gem 'virtus'` to your Gemfile and `$ bundle install`. This add some overhead in that we need to define another class for attribute coercion. Just to keep things organized, create a new _schemas_ directory under model.
+
+```bash
+    $ mkdir app/models/schemas
+```
+
+Edit the file too look like this.
+
+```ruby
+    class Schemas::ChuckNorrisKungfu
+      include Virtus.model
+    
+      # Define the attribute types
+      attribute :fact, String
+      attribute :knockouts, Integer
+    
+      # Converts the data to a hash, preparing it to be peristed in Postgresql
+      def self.dump(kungfu)
+        kungfu.to_hash
+      end
+    
+      # Recieves the hstore hash and coerces the values as defined
+      def self.load(kungfu)
+        new(kungfu)
+      end
+    end
+```
