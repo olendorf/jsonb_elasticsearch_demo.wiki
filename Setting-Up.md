@@ -37,6 +37,13 @@ Set up the remote and sync the two repos
 
 Set up your branches and prepare for a good workflow. I also use [waffle.io](https://waffle.io) and use their [recommended workflow](https://github.com/waffleio/waffle.io/wiki/Recommended-Workflow-Using-Pull-Requests-&-Automatic-Work-Tracking).
 
+```bash
+    $ git checkout -b develop
+    $ git push origin develop
+```
+
+Go to Github, click the **_branch_** button to get to the branch management page. Change your default branch to **develop**. If you are working on a team, I also recommend protecting your master and develop branch.
+
 
 
 
