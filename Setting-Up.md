@@ -110,5 +110,14 @@ Edit your `~/.profile` by typing this in your terminal. Also add aliases for sto
    $ echo 'alias pgstart="sudo service postgresql start"' >> ~/.bashrc
    $ echo 'alias pgstop="sudo service postgresql stop"' >> ~/.bashrc
    $ source ~/.bashrc
-end
+```
+
+In your terminal type `$ pgstart`, you should see something like
+
+```bash
+    * Starting PostgreSQL 9.3 database server
+   ...done.
+```
+
+
 
