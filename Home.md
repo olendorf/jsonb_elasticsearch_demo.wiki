@@ -7,3 +7,4 @@ I would generally do it in the order presented, although its not always required
 4. [[RSpec Testing|RSpec-Testing]]
 5. Create a [[A Test Model|A-Test-Model]]
 6. [[Add HSTORE|Add-HSTORE]]
+7. [[Elasticsearch|Elasticsearch]]
