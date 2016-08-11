@@ -93,7 +93,7 @@ If we play with it a little, it all seems to be working, but there is a little g
 
 ```
 
-Our integer, was converted to a string. Also, Elasticsearch, because it is dynamically typed can make errors. Although one of the advantages of Elasticsearch is that it doesn't require a schema like Solr, it really needs some sort of schema. The [**_Virtus_** gem](https://github.com/solnic/virtus) can help.
+Hstore stores all values as a string, so it really needs some sort of schema. The [**_Virtus_** gem](https://github.com/solnic/virtus) can help.
 
 Add `gem 'virtus'` to your Gemfile and `$ bundle install`. This add some overhead in that we need to define another class for attribute coercion. Just to keep things organized, create a new _schemas_ directory under model.
 
