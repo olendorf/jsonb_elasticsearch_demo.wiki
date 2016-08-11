@@ -57,13 +57,18 @@ First create a migration. You should get something like this.
 Open the migration file `db/migrate/xxxxxxxxxxx_add_hstore_to_chuck_norris.rb` and edit it as follows.
 
 ```ruby
-    class AddHstoreToChuckNorris < ActiveRecord::Migration
-      def change
-        enable_extension 'hstore'
-        ## Standard syntax 
-        # add_column :table_name, :column_name, :type
-        add_column :chuck_norrises, :kungfu, :hstore
-        add_index :chuck_norrises, :kungfu, using: :gin    # This is our indexer
-      end
-    end
+        class AddHstoreToChuckNorris < ActiveRecord::Migration
+          def change
+            enable_extension 'hstore'
+            add_column :chuck_norrises, :kungfu, :hstore
+            add_index :chuck_norrises, :kungfu, using: :gin      # Index is required for hstore
+          end
+        end
+```
+
+Save, then in the terminal run the migration and test.
+
+```bash
+    $ rake db:migrate        # boring output omitted
+    $ spring rspec           # all green
 ```
