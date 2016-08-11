@@ -173,3 +173,12 @@ Create a new file `rspec/support/database_cleaner.rb` and add the following code
     
     end
 ```
+
+As instructed in the comments, open `rspec\rails_helper.rb` and comment out the line shown below
+
+```ruby
+      # If you're not using ActiveRecord, or you'd prefer not to run each of your
+      # examples within a transaction, remove the following line or assign false
+      # instead of true.
+      # config.use_transactional_fixtures = true
+```
