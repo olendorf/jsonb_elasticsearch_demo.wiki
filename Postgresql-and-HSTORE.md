@@ -144,3 +144,5 @@ This will create the ability to submit a merge request on Github. Go there and c
     $ git pull origin develop
     $ git branch -D postgresql-#1      # its not needed anymore
 ```
+
+Finally make sure everything is working, and also create your database(s) type the following in your terminal `$ rake db:create`. You should get the next prompt with no errors.
