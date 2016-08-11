@@ -1,7 +1,6 @@
-# Table of Contents
+# Typical Tasks
+I would generally do it in the order presented, although its not always required.
 
-1. [[Setting Up|Setting-Up]]
-
-  1. [[Cloud 9 Setup|Cloud-9-Setup]]
-  3. [[Versioning-With-Github|Versioning-With-Github]]
-  2. [[Postgresql-and-HSTORE|Postgresql-and-HSTORE]]
+1. [[Cloud 9 Setup|Cloud-9-Setup]]
+2. [[Versioning-With-Github|Versioning-With-Github]]
+3. [[Postgresql-and-HSTORE|Postgresql-and-HSTORE]]
