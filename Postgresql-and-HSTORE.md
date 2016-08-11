@@ -1,11 +1,11 @@
 Cloud 9 sets you up with Sqlite by default and it takes a little work to get Postgresql up and running there. I found [this tutorial](https://github.com/Aerogami/guides/wiki/Cloud9-workspace-setup-with-Rails-and-Postgresql) and modify it only slightly here. Pretty sure this could and should be scripted?
 
-Create a new branch (the issue reference is optional)
+Create a new branch (the issue reference is optional).
 ```bash
     $ git checkout -b postgresql-#1
 ```
 
-edit your Gemfile, removing `sqlite3` and adding `pg`.
+Edit your Gemfile, removing `sqlite3` and adding `pg`.
 ```ruby
     source 'https://rubygems.org'
 
@@ -70,7 +70,7 @@ In your terminal type `$ pgstart`, you should see something like
    ...done.
 ```
 
-No we need to create a database user with these credentials.
+Create a database user with these credentials.
 
 ```bash
     $ sudo sudo -u postgres psql      # You need the two sudos
@@ -108,7 +108,7 @@ The default encoding is not UNICODE, so change the template to add that.
     template1=# \q
 ```
 
-Now we finally get to HSTORE. If you don't know what that is, it allows you to use Postgresql like a documents store such as MongoDB. If you are already using Postgresql, it means one less piece of technology to manage, and according to [this review](http://www.enterprisedb.com/postgres-plus-edb-blog/marc-linster/postgres-outperforms-mongodb-and-ushers-new-developer-reality), out performs MondoDB.
+We finally get to HSTORE. If you don't know what that is, it allows you to use Postgresql like a documents store such as MongoDB. If you are already using Postgresql, it means one less piece of technology to manage, and according to [this review](http://www.enterprisedb.com/postgres-plus-edb-blog/marc-linster/postgres-outperforms-mongodb-and-ushers-new-developer-reality), out performs MondoDB.
 
 HSTORE requires adding an extension. I had to first update my apt-get repositories, then install the extension. Finally I added HSTORE to my template, so that all databases get the extension. Thanks to these two sites for helping.
 
@@ -126,12 +126,4 @@ In your terminal (no need to connect to Postgresql)
 
     $ psql template1 -c 'create extension hstore;'
     # -> CREATE EXTENSION
-```
-
-## Step 4 - Sanity Test
-
-We did a lot, so lets create a quick model to make sure its all working. In your terminal 
-
-```bash
-    $ rails g model ChuckNorris fact:text knockouts:integer
 ```
