@@ -44,3 +44,39 @@ In your terminal run the following.
 
 ```bash
     $ bundle install
+    # -> Lots'o output
+
+    $ rails g rspec:install
+    # Spring is already installed
+    # -> Running via Spring preloader in process 5574
+    #  create  .rspec
+    #  create  spec
+    #  create  spec/spec_helper.rb
+    #  create  spec/rails_helper.rb
+
+    # If you are using guard
+    $ bundle exec guard init spring rspec
+    # The following warning can easily be fixed by updating your Ruby
+    # -> 16:52:12 - INFO - Writing new Guardfile to /home/ubuntu/workspace/Guardfile
+    #    16:52:12 - INFO - spring guard added to Guardfile, feel free to edit it
+    #    16:52:12 - INFO - rspec guard added to Guardfile, feel free to edit it
+```
+
+Now you should have a new `rspec` directory and `rspec\rails_helper.rb` and `rspec\rspec_helper.rb`. Also if you Guardfile if you installed that. Open up `rspec\rails_helper.rb` and uncomment the line that autoloads files in `rspec\support`. As the warning text reads, this could slow things down. Seems to me the best thing to do is put things you always need here, and create another directory for resources, such as shared examples, that should not be required for every test. 
+
+```ruby
+    # The following line is provided for convenience purposes. It has the downside
+    # of increasing the boot-up time by auto-requiring all files in the support
+    # directory. Alternatively, in the individual `*_spec.rb` files, manually
+    # require only the support files necessary.
+    #
+    Dir[Rails.root.join('spec/support/**/*.rb')].each { |f| require f }  # Uncomment this line
+
+    # Checks for pending migration and applies them before tests are run.
+    # If you are not using ActiveRecord, you can remove this line.
+    ActiveRecord::Migration.maintain_test_schema!
+
+    RSpec.configure do |config|
+    ...
+    ...
+```
