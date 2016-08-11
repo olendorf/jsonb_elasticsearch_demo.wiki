@@ -133,5 +133,26 @@ In Postgresql...
     postgres=# \q
 ```
 
+The default encoding is not UNICODE, so change the template to add that.
 
+```pgsql
+    postgres=# UPDATE pg_database SET datistemplate = FALSE WHERE datname = 'template1';
+    # -> UPDATE 1
 
+    postgres=# DROP DATABASE template1;
+    # -> DROP DATABASE
+
+    postgres=# CREATE DATABASE template1 WITH TEMPLATE = template0 ENCODING = 'UNICODE';
+    # -> CREATE DATABASE
+
+    postgres=# UPDATE pg_database SET datistemplate = TRUE WHERE datname = 'template1';
+    # -> UPDATE 1
+
+    postgres=# \c template1
+    # -> You are now connected to database "template1" as user "postgres".
+
+    template1=#  VACUUM FREEZE;               # NOTE THE PROMPT CHANGE
+    # -> VACUUM
+
+    template1=# \q
+```
