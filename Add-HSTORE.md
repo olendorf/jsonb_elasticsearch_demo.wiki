@@ -200,3 +200,17 @@ Its a bit after the fact, but we should add some testing. Below is the basic RSp
         end
     end
 ```
+
+Don't forget to commit, push, merge and pull.
+
+```bash
+    $ git add -A
+    $ git commit -m "hstore implemented"
+    $ git push origin hstore-kungfu-#4
+
+    # Got to Github, create pull request, merge and delete the hstore-kungu-#4 branch.
+
+    $ git checkout develop
+    $ git pull origin develop
+    $ git branch -D hstore-kungu-#4
+```
