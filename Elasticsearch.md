@@ -305,6 +305,32 @@ Rerun our tests...
     # 
 ```
 
-If we look at our `config/chewy.yml` this makes sense since our tests should be using port 9250. However, if you try `curl http://localhost:9250` you get connection refused, while curl `http://localhost:9200` works. Ideally we do want a nice test cluster that runs separate from our development cluster. 
-   
+If we look at our `config/chewy.yml` this makes sense since our tests should be using port 9250. However, if you try `curl http://localhost:9250` you get connection refused, while curl `http://localhost:9200` works. Ideally we do want a nice test cluster that runs separate from our development cluster. Fortunately [Eeasticsearch-extensions](https://github.com/elastic/elasticsearch-ruby/tree/master/elasticsearch-extensions) provides that functionality. I found this step a bit cryptic, so I'll walk through all the errors I got. First, we modify our Gemfile to add the gem, and `bundle install`.
 
+```ruby
+   group :test do
+    gem "selenium-webdriver"  # Web page interaction
+    gem "capybara"  # For integration testing.
+    gem "webmock"   # Allows mocking of web apis for instance
+    gem 'elasticsearch-extensions'
+  end
+```
+   
+Then we want to only start the clusters when we need to. Following this [tutorial](https://medium.com/@rowanoulton/testing-elasticsearch-in-rails-22a3296d989#.nmool1awh) added the following code.
+
+`spec/support/elasticsearch.rb`
+```ruby
+    require 'elasticsearch/extensions/test/cluster'
+
+    RSpec.configure do |config|
+      # Start an in-memory cluster for Elasticsearch as needed
+      config.before :all, elasticsearch: true do
+        Elasticsearch::Extensions::Test::Cluster.start(port: 9250, nodes: 1, timeout: 120) unless Elasticsearch::Extensions::Test::Cluster.running?(on: 9250)
+      end
+
+      # Stop elasticsearch cluster after test run
+      config.after :suite do
+        Elasticsearch::Extensions::Test::Cluster.stop(port: 9250, nodes: 1) if Elasticsearch::Extensions::Test::Cluster.running?(on: 9250)
+      end
+    end
+```
