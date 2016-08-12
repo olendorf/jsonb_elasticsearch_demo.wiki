@@ -208,3 +208,43 @@ Running our specs...
     #      # /usr/local/rvm/gems/ruby-2.3.0/gems/spring-commands-rspec-1.0.4/lib/spring/commands/rspec.rb:18:in `call'
     #      # -e:1:in `<main>'
 ```
+
+More progress, we have four errors as shown above, all pretty much the same. Digging around a little led me to [this section of the documentation](https://github.com/toptal/chewy#index-update-strategies). I opted for the `:urgent` strategy update the my rspec as shown.
+
+```ruby
+    require 'rails_helper'
+    
+    RSpec.describe ChuckNorris, type: :model do
+        it { should_not respond_to :fact }
+        it { should_not respond_to :knockouts }
+        it { should respond_to :kungfu }
+        
+        
+        
+        describe 'kungfu schema' do
+            # let(:chuck) { Chewy.strategy(:urgent) {FactoryGirl.create :chuck_norris} }
+            let(:chuck) {  Chewy.strategy(:urgent) { FactoryGirl.create :chuck_norris }  }
+            
+            it 'should coerce knockouts to an integer' do
+                expect(chuck.kungfu.knockouts).to be_a_kind_of Integer
+            end
+            
+            it 'should coerce facts into a string' do
+                expect(chuck.kungfu.fact).to be_a_kind_of String
+            end
+            
+            it 'should retrieve knungu as a Schemas module that can yield a hash' do
+                expect(chuck.kungfu).to be_a_kind_of Schemas::ChuckNorrisKungfu
+                expect(chuck.kungfu.to_hash).to be_a_kind_of Hash
+            end
+        end
+        
+        describe 'elastic search indexing' do
+            let(:chuck) { Chewy.strategy(:urgent) { FactoryGirl.build :chuck_norris } }
+            it 'should index a record on save' do
+                expect { chuck.save! }.to update_index(ChuckNorrisesIndex::ChuckNorris) 
+            end
+        end
+    end
+```
+
