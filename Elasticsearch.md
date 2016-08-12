@@ -58,4 +58,71 @@ The last command creates a file `config/chewy.yml` which looks like this.
       host: 'localhost:9200'
 ```
 
-These defaults are fine.
+These defaults are fine. Chewy also provides some RSpec matchers. You can see them in this [example spec](https://github.com/toptal/chewy/blob/master/lib/chewy/rspec/update_index.rb)So taking a BDD approach lets go ahead and create some tests for our ChuckNorris model. Add the following code to `spec/models/chuck_norris_spec.rb`.
+
+```ruby  
+    describe 'elastic search indexing' do
+        let(:chuck) { FactoryGirl.build :chuck_norris }
+        it 'should index a record on save' do
+            expect { chuck.save! }.to update_index(ChuckNorrisIndex::ChuckNorris) 
+        end
+    end
+```
+
+When you run your tests you get an error as expected. 
+
+```bash
+    $ spring rspec
+    # Failures:
+
+    # 1) ChuckNorris elastic search indexing should index a record on save
+    #  Failure/Error: expect { chuck.save! }.to update_index(ChuckNorrisesIndex::ChuckNorris)
+     
+     # NameError:
+     #   uninitialized constant ChuckNorrisIndex
+     # # ./spec/models/chuck_norris_spec.rb:30:in `block (3 levels) in <top (required)>'
+     # # /usr/local/rvm/gems/ruby-2.3.0/gems/spring-commands-rspec-1.0.4/lib/spring/commands/rspec.rb:18:in `call'
+     # # -e:1:in `<main>'
+```
+
+Chewy requires we create a new Indexing class for the ChuckNorris class so lets do that.
+
+`app/chewy/chuck_norrises_index.rb`
+```ruby
+    class ChuckNorrisesIndex < Chewy::Index
+
+    end
+```
+
+Stop spring, then rerun the test and you should see progress, or at least a different error.
+
+```ruby
+    $ spring rspec
+    ##
+        # Failures:
+    # 
+    #   1) ChuckNorris elastic search indexing should index a record on save
+    #      Failure/Error: expect { chuck.save! }.to update_index(ChuckNorrisesIndex::ChuckNorris)
+    #      
+    #      NoMethodError:
+    #        undefined method `update_index' for #<RSpec::ExampleGroups::ChuckNorris::ElasticSearchIndexing:0x00000006a1a2b0>
+    #      # ./spec/models/chuck_norris_spec.rb:30:in `block (3 levels) in <top (required)>'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/spring-commands-rspec-1.0.4/lib/spring/commands/rspec.rb:18:in `call'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/spring-1.7.1/lib/spring/command_wrapper.rb:38:in `call'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/spring-1.7.1/lib/spring/application.rb:191:in `block in serve'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/spring-1.7.1/lib/spring/application.rb:161:in `fork'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/spring-1.7.1/lib/spring/application.rb:161:in `serve'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/spring-1.7.1/lib/spring/application.rb:131:in `block in run'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/spring-1.7.1/lib/spring/application.rb:125:in `loop'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/spring-1.7.1/lib/spring/application.rb:125:in `run'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/spring-1.7.1/lib/spring/application/boot.rb:19:in `<top (required)>'
+    #      # -e:1:in `<main>'
+    # 
+    # Finished in 0.45365 seconds (files took 0.75498 seconds to load)
+    # 7 examples, 1 failure
+    # 
+    # Failed examples:
+    # 
+    # rspec ./spec/models/chuck_norris_spec.rb:29 # ChuckNorris elastic search indexing should index a record on save
+
+
