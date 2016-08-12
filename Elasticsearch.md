@@ -248,3 +248,63 @@ More progress, we have four errors as shown above, all pretty much the same. Dig
     end
 ```
 
+Rerun our tests...
+
+```bash
+    $ spring rspec
+
+    # Just copying the first error.
+    # Failures:
+    # 
+    #   1) ChuckNorris kungfu schema should coerce knockouts to an integer
+    #      Failure/Error: let(:chuck) {  Chewy.strategy(:urgent) { FactoryGirl.create :chuck_norris }  }
+    #      
+    #      Faraday::ConnectionFailed:
+    #        Failed to open TCP connection to localhost:9250 (Connection refused - connect(2) for "localhost" port 9250)
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/faraday-0.9.2/lib/faraday/adapter/net_http.rb:82:in `perform_request'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/faraday-0.9.2/lib/faraday/adapter/net_http.rb:40:in `block in call'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/faraday-0.9.2/lib/faraday/adapter/net_http.rb:87:in `with_net_http_connection'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/faraday-0.9.2/lib/faraday/adapter/net_http.rb:32:in `call'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/faraday-0.9.2/lib/faraday/rack_builder.rb:139:in `build_response'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/faraday-0.9.2/lib/faraday/connection.rb:377:in `run_request'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/elasticsearch-transport-2.0.0/lib/elasticsearch/transport/transport/http/faraday.rb:21:in `block in perform_request'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/elasticsearch-transport-2.0.0/lib/elasticsearch/transport/transport/base.rb:257:in `perform_request'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/elasticsearch-transport-2.0.0/lib/elasticsearch/transport/transport/http/faraday.rb:20:in `perform_request'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/elasticsearch-transport-2.0.0/lib/elasticsearch/transport/client.rb:128:in `perform_request'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/elasticsearch-api-2.0.0/lib/elasticsearch/api/namespace/common.rb:21:in `perform_request'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/elasticsearch-api-2.0.0/lib/elasticsearch/api/actions/indices/exists.rb:46:in `block in exists'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/elasticsearch-api-2.0.0/lib/elasticsearch/api/utils.rb:197:in `__rescue_from_not_found'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/elasticsearch-api-2.0.0/lib/elasticsearch/api/actions/indices/exists.rb:45:in `exists'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/chewy-0.8.4/lib/chewy/index/actions.rb:15:in `exists?'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/chewy-0.8.4/lib/chewy/type/import.rb:30:in `import'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/chewy-0.8.4/lib/chewy/type/import.rb:56:in `import!'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/chewy-0.8.4/lib/chewy/strategy/urgent.rb:13:in `update'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/chewy-0.8.4/lib/chewy/type/observe.rb:70:in `update_index'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/chewy-0.8.4/lib/chewy/type/observe.rb:28:in `block in update_proc'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/factory_girl-4.7.0/lib/factory_girl/configuration.rb:18:in `block in initialize'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/factory_girl-4.7.0/lib/factory_girl/evaluation.rb:15:in `create'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/factory_girl-4.7.0/lib/factory_girl/strategy/create.rb:12:in `block in result'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/factory_girl-4.7.0/lib/factory_girl/strategy/create.rb:9:in `tap'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/factory_girl-4.7.0/lib/factory_girl/strategy/create.rb:9:in `result'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/factory_girl-4.7.0/lib/factory_girl/factory.rb:42:in `run'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/factory_girl-4.7.0/lib/factory_girl/factory_runner.rb:29:in `block in run'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/factory_girl-4.7.0/lib/factory_girl/factory_runner.rb:28:in `run'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/factory_girl-4.7.0/lib/factory_girl/strategy_syntax_method_registrar.rb:20:in `block in define_singular_strategy_method'
+    #      # ./spec/models/chuck_norris_spec.rb:12:in `block (4 levels) in <top (required)>'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/chewy-0.8.4/lib/chewy/strategy.rb:60:in `wrap'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/chewy-0.8.4/lib/chewy.rb:179:in `strategy'
+    #      # ./spec/models/chuck_norris_spec.rb:12:in `block (3 levels) in <top (required)>'
+    #      # ./spec/models/chuck_norris_spec.rb:15:in `block (3 levels) in <top (required)>'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/spring-commands-rspec-1.0.4/lib/spring/commands/rspec.rb:18:in `call'
+    #      # -e:1:in `<main>'
+    #      # ------------------
+    #      # --- Caused by: ---
+    #      # Errno::ECONNREFUSED:
+    #      #   Connection refused - connect(2) for "localhost" port 9250
+    #      #   /usr/local/rvm/gems/ruby-2.3.0/gems/faraday-0.9.2/lib/faraday/adapter/net_http.rb:82:in `perform_request'
+    # 
+```
+
+If we look at our `config/chewy.yml` this makes sense since our tests should be using port 9250. However, if you try `curl http://localhost:9250` you get connection refused, while curl `http://localhost:9200` works. Ideally we do want a nice test cluster that runs separate from our development cluster. 
+   
+
