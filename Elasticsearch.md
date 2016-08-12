@@ -1,3 +1,5 @@
+## Elasticsearch Installation
+
 Elasticsearch is an Apache Lucene based tool for indexed search. We will be combining it with our ChuckNorris model to facilitate full text search. Our first step is to install Elasticsearch on our Cloud 9 VM, but first, we create a new branch.
 
 ```bash
@@ -29,3 +31,31 @@ This installation works on Debian Linux. To install Elasticsearch, first get the
     #   },
     #   "tagline" : "You Know, for Search"
     # }
+```
+
+## Rails Integration
+
+To integrate Elasticsearch with rails we'll be using the [Chewy gem](https://github.com/toptal/chewy). As usual, add the gem to your Gemfile and bundle install then install Chewy.
+
+```ruby
+    gem 'chewy'
+```
+
+```bash
+    $ bundle install
+    $ rails g chewy:install
+```
+
+The last command creates a file `config/chewy.yml` which looks like this.
+
+```ruby
+    # config/chewy.yml
+    # separate environment configs
+    test:
+      host: 'localhost:9250'
+      prefix: 'test'
+    development:
+      host: 'localhost:9200'
+```
+
+These defaults are fine.
