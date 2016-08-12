@@ -334,3 +334,33 @@ Then we want to only start the clusters when we need to. Following this [tutoria
       end
     end
 ```
+
+When I run my tests I get a very perplexing error.
+
+
+```bash
+    $ spring rspec
+        # Failures:
+    # 
+    #   1) ChuckNorris 
+    #      Failure/Error: Elasticsearch::Extensions::Test::Cluster.start(port: 9250, nodes: 1, timeout: 120) unless Elasticsearch::Extensions::Test::Cluster.running?(on: 9250)
+    #      
+    #      NoMethodError:
+    #        undefined method `empty?' for nil:NilClass
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/elasticsearch-extensions-0.0.22/lib/elasticsearch/extensions/test/cluster.rb:437:in `__determine_version'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/elasticsearch-extensions-0.0.22/lib/elasticsearch/extensions/test/cluster.rb:353:in `version'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/elasticsearch-extensions-0.0.22/lib/elasticsearch/extensions/test/cluster.rb:364:in `__default_network_host'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/elasticsearch-extensions-0.0.22/lib/elasticsearch/extensions/test/cluster.rb:204:in `initialize'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/elasticsearch-extensions-0.0.22/lib/elasticsearch/extensions/test/cluster.rb:56:in `new'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/elasticsearch-extensions-0.0.22/lib/elasticsearch/extensions/test/cluster.rb:56:in `running?'
+    #      # ./spec/support/elasticsearch.rb:6:in `block (2 levels) in <top (required)>'
+    #  
+    #      ---Further output truncated---  
+```
+
+I dug into the source code for the elasticsearch-extensions gem and decided, and also perusing the documentation, I decided that I probably needed to set the path to elasticsearch in an environmental variable.  FYI: I tried doing it in the Rspec script, but it didn't seem to use it.
+
+```bash
+    $ echo 'export TEST_CLUSTER_COMMAND=/usr/share/elasticsearch/bin/elasticsearch' >> ~/.profile
+    $ source ~/.profile
+```
