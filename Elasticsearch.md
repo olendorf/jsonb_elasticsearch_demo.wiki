@@ -94,7 +94,7 @@ Chewy requires we create a new Indexing class for the ChuckNorris class so lets 
     end
 ```
 
-Stop spring, then rerun the test and you should see progress, or at least a different error.
+Stop spring, then rerun the test and you should see progress, or at least a different error. At the risk of being pedantic, we'll go through the errors one by one. I found that they were a bit cryptic sometimes so maybe it will help.
 
 ```ruby
     $ spring rspec
@@ -126,3 +126,85 @@ Stop spring, then rerun the test and you should see progress, or at least a diff
     # rspec ./spec/models/chuck_norris_spec.rb:29 # ChuckNorris elastic search indexing should index a record on save
 
 
+This one looks like we need an update methods of some sort. Going through the Chewy documentation, I made the following change to `app/model/chuck_norris.rb`
+
+```ruby
+    class ChuckNorris < ActiveRecord::Base
+      serialize :kungfu, Schemas::ChuckNorrisKungfu
+      update_index('chuck_norrises#chuck_norris') { self }   # should provide the missing method.
+    end
+end
+```
+
+Run the specs.
+
+```bash
+    $ spring rspec
+  
+    #  ...
+    #  ...
+
+    # Failures:
+    # 
+    #   1) ChuckNorris kungfu schema should coerce knockouts to an integer
+    #      Failure/Error: let(:chuck) {  FactoryGirl.create :chuck_norris  }
+    #      
+    #      Chewy::UnderivableType:
+    #        Index `ChuckNorrisesIndex` doesn`t have type named `chuck_norris`
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/chewy-0.8.4/lib/chewy.rb:100:in `derive_type'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/chewy-0.8.4/lib/chewy/type/observe.rb:28:in `block in update_proc'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/factory_girl-4.7.0/lib/factory_girl/configuration.rb:18:in `block in initialize'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/factory_girl-4.7.0/lib/factory_girl/evaluation.rb:15:in `create'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/factory_girl-4.7.0/lib/factory_girl/strategy/create.rb:12:in `block in result'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/factory_girl-4.7.0/lib/factory_girl/strategy/create.rb:9:in `tap'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/factory_girl-4.7.0/lib/factory_girl/strategy/create.rb:9:in `result'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/factory_girl-4.7.0/lib/factory_girl/factory.rb:42:in `run'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/factory_girl-4.7.0/lib/factory_girl/factory_runner.rb:29:in `block in run'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/factory_girl-4.7.0/lib/factory_girl/factory_runner.rb:28:in `run'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/factory_girl-4.7.0/lib/factory_girl/strategy_syntax_method_registrar.rb:20:in `block in define_singular_strategy_method'
+    #      # ./spec/models/chuck_norris_spec.rb:12:in `block (3 levels) in <top (required)>'
+    #      # ./spec/models/chuck_norris_spec.rb:15:in `block (3 levels) in <top (required)>'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/spring-commands-rspec-1.0.4/lib/spring/commands/rspec.rb:18:in `call'
+    #      # -e:1:in `<main>'
+```
+
+
+Progress of sorts?  If you have exactly what I have, you'll have four errors, three are from the same source (shown above), and seemed most instructive to me. Again following the documentation, I modify `app/chewy/chuck_norrises_index.rb` as shown.
+
+```ruby
+    class ChuckNorrisesIndex < Chewy::Index
+        define_type ChuckNorris do
+            field :fact
+        field :knockouts, type: 'integer'
+    end
+end
+```
+
+Running our specs...
+
+```bash
+    $ spring rspec
+
+    #  1) ChuckNorris kungfu schema should coerce knockouts to an integer
+    #      Failure/Error: let(:chuck) {  FactoryGirl.create :chuck_norris  }
+    #      
+    #      Chewy::UndefinedUpdateStrategy:
+    #        Index update strategy is undefined in current context.
+    #        Please wrap your code with `Chewy.strategy(:strategy_name) block.`
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/chewy-0.8.4/lib/chewy/strategy/base.rb:17:in `update'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/chewy-0.8.4/lib/chewy/type/observe.rb:70:in `update_index'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/chewy-0.8.4/lib/chewy/type/observe.rb:28:in `block in update_proc'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/factory_girl-4.7.0/lib/factory_girl/configuration.rb:18:in `block in initialize'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/factory_girl-4.7.0/lib/factory_girl/evaluation.rb:15:in `create'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/factory_girl-4.7.0/lib/factory_girl/strategy/create.rb:12:in `block in result'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/factory_girl-4.7.0/lib/factory_girl/strategy/create.rb:9:in `tap'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/factory_girl-4.7.0/lib/factory_girl/strategy/create.rb:9:in `result'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/factory_girl-4.7.0/lib/factory_girl/factory.rb:42:in `run'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/factory_girl-4.7.0/lib/factory_girl/factory_runner.rb:29:in `block in run'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/factory_girl-4.7.0/lib/factory_girl/factory_runner.rb:28:in `run'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/factory_girl-4.7.0/lib/factory_girl/strategy_syntax_method_registrar.rb:20:in `block in define_singular_strategy_method'
+    #      # ./spec/models/chuck_norris_spec.rb:12:in `block (3 levels) in <top (required)>'
+    #      # ./spec/models/chuck_norris_spec.rb:15:in `block (3 levels) in <top (required)>'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/spring-commands-rspec-1.0.4/lib/spring/commands/rspec.rb:18:in `call'
+    #      # -e:1:in `<main>'
+```
