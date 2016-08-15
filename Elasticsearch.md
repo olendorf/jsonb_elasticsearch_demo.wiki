@@ -260,3 +260,16 @@ This was a red flag. As I probed around I got failures and couldn't find anythin
            # rest of code
            ...
 ```
+
+Elasticsearch should be functional now. Of course there is much more work to be done creating indexing and search strategies. Visit the [elasticsearch-rails](https://github.com/elastic/elasticsearch-rails) for more information. At this point you can commit, push as needed. Merge or submit a pull request as your workflow expects.
+
+```bash
+    $ git add -A
+    $ git push origin elasticsearch-#5
+ 
+    # Got to Github and submit a pull request and merge. Delete the branch if desired.
+
+    $ git checkout develop
+    $ git pull origin develop
+    $ git branch -D elasticsearch-#5
+```
