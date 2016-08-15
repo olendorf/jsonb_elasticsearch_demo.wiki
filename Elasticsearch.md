@@ -220,7 +220,7 @@ Our test clusters started, but we need to fix our model as described in the docu
     end
 ```
 
-Another run of your tests will generate a new error. The error will depend on if you have started your development cluster on port 9200 your tests may pass. If you haven't you will get a lot of noise and an error saying
+Another run of your tests may or maynot get a failing test, depending if you have started your development cluster on port 9200 your tests may pass. I also had my test fail saying it wasn't indexed. If you haven't started your development cluster, you will get a lot of noise and an error saying
 
 ```bash
     # Failures:
@@ -248,7 +248,9 @@ This was a red flag. As I probed around I got failures and couldn't find anythin
         
             ##
             # This took a long time to figure out. Create a new client for the test object and 
-            # set the port to the test port, 9250.
+            # set the port to the test port, 9250. Inserting 
+            #   puts ModelName.__elasticsearch__.client.inspect
+            # should verify that the port is correct.
             model.__elasticsearch__.client = Elasticsearch::Client.new host: 'localhost:9250'
           
             model.__elasticsearch__.create_index!
