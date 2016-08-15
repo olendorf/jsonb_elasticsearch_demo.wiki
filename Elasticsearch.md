@@ -33,6 +33,8 @@ This installation works on Debian Linux. To install Elasticsearch, first get the
     # }
 ```
 
+You may also need to copy config files and a script directory. If you get errors about `elasticsearch.yml` or `logging.yml` or errors about a `script` directory look for them in `/etc/elasticsearch` and copy them over to `/usr/share/elasticsearch/config` or wherever your installation is. You may also need to tweak the permissions.
+
 ## Rails Integration
 
 To integrate Elasticsearch with rails we'll be using the [elasticsearch-rails gem](https://github.com/elastic/elasticsearch-rails), which is really three gems. We'll mostly be dealing with elasticsearch-model and to a lesser extend elasticsearch-rails. Also, to facilitate RSpec integration, and keep our tests nice and isolated, we want to be able to set up a test cluster just like we set up a test SQL database. After quite a bit of googling and finding a lot of unsatisfactory answers, I came across this [post](https://medium.com/@rowanoulton/testing-elasticsearch-in-rails-22a3296d989#.vw6gsruel) that almost worked (we'll get to the almost part later). Edit your `Gemfile` as shown.
@@ -114,8 +116,6 @@ To get a test cluster spun create a new file `spec/support/elasticsearch.rb`. Yo
         ActiveRecord::Base.descendants.each do |model|
           if model.respond_to?(:__elasticsearch__)
             begin
-              model.__elasticsearch__.client = Elasticsearch::Client.new host: 'localhost:9250'
-              
               model.__elasticsearch__.create_index!
               model.__elasticsearch__.refresh_index!
             rescue => Elasticsearch::Transport::Transport::Errors::NotFound
@@ -143,5 +143,73 @@ To get a test cluster spun create a new file `spec/support/elasticsearch.rb`. Yo
           end
         end
       end
+    end
+```
+
+Running the tests should yield the following 
+
+```bash
+    $ spring rspec
+    # Running via Spring preloader in process 5670
+    # Loaded database_cleaner support
+    # 
+    # ChuckNorris
+    # Starting 2 Elasticsearch nodes...................
+    # --------------------------------------------------------------------------------
+    # Cluster:            elasticsearch-test-rob_0-data_entry_eutype-3628516
+    # Status:             green
+    # Nodes:              2
+    #                     * node-2 | version: 2.3.5, pid: 5686, address: ["[::]:9251"]
+    #                     + node-1 | version: 2.3.5, pid: 5684, address: ["[::]:9250"]
+    #   should not respond to #fact
+    #   should not respond to #knockouts
+    #   should respond to #kungfu
+    #   kungfu schema
+    #     should coerce knockouts to an integer
+    #     should coerce facts into a string
+    #     should retrievable kungu as a hash
+    #   elasticsearch indexing
+    #     should index the model into elasticsearch (FAILED - 1)
+    # 
+    # Stopping Elasticsearch nodes... Stopped PID 5686. Stopped PID 5684. 
+    # Stopped clusters
+    # 
+    # Failures:
+    # 
+    #   1) ChuckNorris elasticsearch indexing should index the model into elasticsearch
+    #      Failure/Error: ChuckNorris.import  # import the record
+    #      
+    #      NoMethodError:
+    #        undefined method `import' for #<Class:0x00000002ffcbc8>
+    #      # ./spec/models/chuck_norris_spec.rb:29:in `block (3 levels) in <top (required)>'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/spring-commands-rspec-1.0.4/lib/spring/commands/rspec.rb:18:in `call'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/spring-1.7.1/lib/spring/command_wrapper.rb:38:in `call'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/spring-1.7.1/lib/spring/application.rb:191:in `block in serve'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/spring-1.7.1/lib/spring/application.rb:161:in `fork'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/spring-1.7.1/lib/spring/application.rb:161:in `serve'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/spring-1.7.1/lib/spring/application.rb:131:in `block in run'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/spring-1.7.1/lib/spring/application.rb:125:in `loop'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/spring-1.7.1/lib/spring/application.rb:125:in `run'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/spring-1.7.1/lib/spring/application/boot.rb:19:in `<top (required)>'
+    #      # -e:1:in `<main>'
+    # 
+    # Finished in 35.35 seconds (files took 1.37 seconds to load)
+    # 7 examples, 1 failure
+    # 
+    # Failed examples:
+    # 
+    # rspec ./spec/models/chuck_norris_spec.rb:27 # ChuckNorris elasticsearch indexing should index the model into elasticsearch
+```
+
+Our test clusters started, but we need to fix our model as described in the documentation for elasticsearch-model.
+
+```ruby
+    # app/models/chuck_norris.rb
+    class ChuckNorris < ActiveRecord::Base
+  
+      include Elasticsearch::Model  # elasticsearch model methods
+  
+      serialize :kungfu, Schemas::ChuckNorrisKungfu
+    
     end
 ```
