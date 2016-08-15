@@ -9,3 +9,4 @@ I would generally do it in the order presented, although its not always required
 6. [[Add HSTORE|Add-HSTORE]]
 7. [[Elasticsearch|Elasticsearch]]
 8. [[Travis CI|Travis-CI]]
+9. [[Coveralls|Coveralls]]
