@@ -58,4 +58,83 @@ To integrate Elasticsearch with rails we'll be using the [elasticsearch-rails ge
 
 Run `bundle install`. 
 
+There were a lot of details to work out, so I'll use TDD and work through the process RSpec failure by RSpec failure. First lets update `spec/models/chuck_norris_spec.rb` to include this chunk of code.
 
+```ruby
+    describe 'elasticsearch indexing' do
+      it 'should index the model into elasticsearch' do
+        record = create :chuck_norris   # create a record
+        ChuckNorris.import  # import the record
+        
+        ChuckNorris.__elasticsearch__.refresh_index!  # make sure the index is up to date
+       
+        terms = record.kungfu.fact.split(' ')  # so we can search on a single term.
+        expect(ChuckNorris.search(terms.sample).records.length).to eq 1
+      end
+        
+    end
+```
+    
+To get a test cluster spun create a new file `spec/support/elasticsearch.rb`. You could put this in `spec/rails_helper.rb` but I like keeping them separated. Also note the comments about performance. 
+
+```ruby
+    require 'rake'
+    require 'elasticsearch/extensions/test/cluster/tasks'
+    require 'elasticsearch/transport'   # This may not be needed, but I think if you get an error, it helps messaging.
+    
+    RSpec.configure do |config|
+      
+      ## 
+      # Elasticsearch is slow to start up test clusters so only do it when elasticsearch: true
+      # 
+      # Example rspec implementation.
+      # RSpec.describe Model, elasticsearch: true, type: :model do
+      #   testing code
+      # end
+      config.before :all, elasticsearch: true do
+        Elasticsearch::Extensions::Test::Cluster.start unless Elasticsearch::Extensions::Test::Cluster.running?
+      end
+    
+      ##
+      # Keep the clusters running until the entire test suite is done.
+      config.after :suite do
+        Elasticsearch::Extensions::Test::Cluster.stop if Elasticsearch::Extensions::Test::Cluster.running?
+      end
+      
+      
+      # Create indexes for all elastic searchable models on an as need basis
+      config.before :each, elasticsearch: true do
+        ActiveRecord::Base.descendants.each do |model|
+          if model.respond_to?(:__elasticsearch__)
+            begin
+              model.__elasticsearch__.client = Elasticsearch::Client.new host: 'localhost:9250'
+              
+              model.__elasticsearch__.create_index!
+              model.__elasticsearch__.refresh_index!
+            rescue => Elasticsearch::Transport::Transport::Errors::NotFound
+              # This kills "Index does not exist" errors being written to console
+              # by this: https://github.com/elastic/elasticsearch-rails/blob/738c63efacc167b6e8faae3b01a1a0135cfc8bbb/elasticsearch-model/lib/elasticsearch/model/indexing.rb#L268
+            rescue => e
+              STDERR.puts "There was an error creating the elasticsearch index for #{model.name}: #{e.inspect}"
+            end
+          end
+        end
+      end
+    
+      # Delete indexes for all elastic searchable models to ensure clean state between tests
+      config.after :each, elasticsearch: true do
+        ActiveRecord::Base.descendants.each do |model|
+          if model.respond_to?(:__elasticsearch__)
+            begin
+              model.__elasticsearch__.delete_index!
+            rescue => Elasticsearch::Transport::Transport::Errors::NotFound
+              # This kills "Index does not exist" errors being written to console
+              # by this: https://github.com/elastic/elasticsearch-rails/blob/738c63efacc167b6e8faae3b01a1a0135cfc8bbb/elasticsearch-model/lib/elasticsearch/model/indexing.rb#L268
+            rescue => e
+              STDERR.puts "There was an error removing the elasticsearch index for #{model.name}: #{e.inspect}"
+            end
+          end
+        end
+      end
+    end
+```
