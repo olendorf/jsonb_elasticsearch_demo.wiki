@@ -18,7 +18,7 @@ This installation works on Debian Linux. To install Elasticsearch, first get the
 
     $ sudo update-rc.d elasticsearch defaults 95 10  # Ensure the service starts on bootup
 
-    $ sudo /etc/init.d/elasticsearch start   # start the service
+    $ sudo service elasticsearch start   # start the service
 
     $ curl http://localhost:9200  #test its running
     # Response looks something like this.
