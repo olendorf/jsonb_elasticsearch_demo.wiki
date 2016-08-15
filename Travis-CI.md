@@ -1,4 +1,11 @@
-[Travis CI](https://travis-ci.org/) is a nice continuous integration service. It integrates with Github, so to get started just head over to their webpage and sign in. On your dashboard page you'll see a *My Repositories* list, click on the *+ (plus)* sign to the right of that. You'll get a list of all your public repositories. To start, turn on the repository for this project. For a sanity test, just push something up to Github, and in a few minutes you should see that your build failed to pass because there is no `.travis.yml` file. So lets add that. There were issues with the pre-installed version of Elasticsearch. Installing a different version and moving files around may be ham-handed but works.
+[Travis CI](https://travis-ci.org/) is a nice continuous integration service. It integrates with Github, so to get started just head over to their webpage and sign in. On your dashboard page you'll see a *My Repositories* list, click on the *+ (plus)* sign to the right of that. You'll get a list of all your public repositories. To start, turn on the repository for this project. Create a new branch and push it up to Github.
+
+```bash
+    $ git checkout -b travis-ci-#7
+    $ git push origin 
+```
+
+In a few seconds or so you should see that your build failed to pass because there is no `.travis.yml` file. So lets add that. There were issues with the pre-installed version of Elasticsearch. Installing a different version and moving files around may be ham-handed but works.
 
 ```yml
 language: ruby
@@ -27,3 +34,14 @@ test:
 If you commit that and push it up to your Github repository it should be green. 
 
 As you probably noticed, it can take a long time to run. If you don't want it running on every push you can click on the settings (the horizontal bars on the top right) and turn off build on pushes. That will set it so it only build on pull requests. Also, if you follow the pull request comments, you can see that your Github repo is providing updates from Travis CI.
+
+```bash
+    $ git add -A
+    $ git commit -m "integrated with travis ci"
+   
+    # Do your github pull request/merge as you like 
+
+    $ git checkout develop
+    $ git pull origin develop
+    $ git branch -d travis-ci-#7
+```
