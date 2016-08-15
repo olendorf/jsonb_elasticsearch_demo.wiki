@@ -60,18 +60,25 @@ Run `bundle install`.
 
 There were a lot of details to work out, so I'll use TDD and work through the process RSpec failure by RSpec failure. First lets update `spec/models/chuck_norris_spec.rb` to include this chunk of code.
 
-```ruby
-    describe 'elasticsearch indexing' do
-      it 'should index the model into elasticsearch' do
-        record = create :chuck_norris   # create a record
-        ChuckNorris.import  # import the record
+```ruby 
+    # Make sure and add elasticsearch: true
+    RSpec.describe ChuckNorris, elasticsearch: true, type: :model do
+      ...
+      # Other tests
+      ...
+
+      describe 'elasticsearch indexing' do
+        it 'should index the model into elasticsearch' do
+          record = create :chuck_norris   # create a record
+          ChuckNorris.import  # import the record
         
-        ChuckNorris.__elasticsearch__.refresh_index!  # make sure the index is up to date
+         ChuckNorris.__elasticsearch__.refresh_index!  # make sure the index is up to date
        
-        terms = record.kungfu.fact.split(' ')  # so we can search on a single term.
-        expect(ChuckNorris.search(terms.sample).records.length).to eq 1
-      end
+          terms = record.kungfu.fact.split(' ')  # so we can search on a single term.
+          expect(ChuckNorris.search(terms.sample).records.length).to eq 1
+        end
         
+      end
     end
 ```
     
