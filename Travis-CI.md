@@ -1,0 +1,27 @@
+[Travis CI](https://travis-ci.org/) is a nice continuous integration service. It integrates with Github, so to get started just head over to their webpage and sign in. On your dashboard page you'll see a *My Repositories* list, click on the *+ (plus)* sign to the right of that. You'll get a list of all your public repositories. To start, turn on the repository for this project. For a sanity test, just push something up to Github, and in a few minutes you should see that your build failed to pass because there is no `.travis.yml` file. So lets add that. There were issues with the pre-installed version of Elasticsearch. Installing a different version and moving files around may be ham-handed but works.
+
+```yml
+language: ruby
+sudo: required
+rvm:
+  - 2.3.0
+services:
+  - postgresql
+  - elasticsearch
+before_install: 
+  # Install a more recent version of elasticsearch, also couldn't find preinstaleld version 
+  - curl -O https://download.elastic.co/elasticsearch/release/org/elasticsearch/distribution/deb/elasticsearch/2.3.5/elasticsearch-2.3.5.deb && sudo dpkg -i --force-confnew elasticsearch-2.3.5.deb && sudo service elasticsearch restart
+before_script:
+  # The installation fails to create a scripts directory or copy the elasticsearch.yml
+  # or logging.yml files over. THis fixes that.
+  - sudo mkdir -p /usr/share/elasticsearch/config/scripts   
+  - sudo cp /etc/elasticsearch/elasticsearch.yml /usr/share/elasticsearch/config
+  - sudo cp /etc/elasticsearch/logging.yml /usr/share/elasticsearch/config
+  - psql -c 'create database app_test;' -U postgres
+  - sleep 10 # To make sure Elasticsearch instance is ready
+test:
+  adapter: postgresql
+  database: app_test
+```
+
+If you commit that and push it up to your Github repository it should be green.
