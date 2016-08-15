@@ -15,8 +15,11 @@ This installation works on Debian Linux. To install Elasticsearch, first get the
     # -> Lots of feedback
 
     $ sudo dpkg -i elasticsearch-2.3.5.deb   # Installs it to /usr/share/elasticsearch
+
     $ sudo update-rc.d elasticsearch defaults 95 10  # Ensure the service starts on bootup
+
     $ sudo /etc/init.d/elasticsearch start   # start the service
+
     $ curl http://localhost:9200  #test its running
     # Response looks something like this.
     # {
@@ -31,9 +34,12 @@ This installation works on Debian Linux. To install Elasticsearch, first get the
     #   },
     #   "tagline" : "You Know, for Search"
     # }
+
+    $ sudo service elasticsearch stop # stops service
 ```
 
 You may also need to copy config files and a script directory. If you get errors about `elasticsearch.yml` or `logging.yml` or errors about a `script` directory look for them in `/etc/elasticsearch` and copy them over to `/usr/share/elasticsearch/config` or wherever your installation is. You may also need to tweak the permissions.
+
 
 ## Rails Integration
 
@@ -212,4 +218,43 @@ Our test clusters started, but we need to fix our model as described in the docu
       serialize :kungfu, Schemas::ChuckNorrisKungfu
     
     end
+```
+
+Another run of your tests will generate a new error. The error will depend on if you have started your development cluster on port 9200 your tests may pass. If you haven't you will get a lot of noise and an error saying
+
+```bash
+    # Failures:
+    # 
+    #   1) ChuckNorris elasticsearch indexing should index the model into elasticsearch
+    #      Failure/Error: ChuckNorris.import  # import the record
+    #      
+    #      ArgumentError:
+    #        chuck_norrises does not exist to be imported into. Use create_index! or the :force option to create it.
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/elasticsearch-model-0.1.9/lib/elasticsearch/model/importing.rb:118:in `import'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/elasticsearch-model-0.1.9/lib/elasticsearch/model.rb:116:in `import'
+    #      # ./spec/models/chuck_norris_spec.rb:29:in `block (3 levels) in <top (required)>'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/spring-commands-rspec-1.0.4/lib/spring/commands/rspec.rb:18:in `call'
+    #      # -e:1:in `<main>'
+```
+
+This was a red flag. As I probed around I got failures and couldn't find anything. I finally just put `puts ChuckNorris.__elasticsearch__.client.inspect` in my spec and saw that my test ChuckNorris was still expecting port 9200, not 9250. Based on this bit of information, eventually I figured out to add another line of code to `spec/support/elasticsearch.rb`
+
+```ruby
+     # Create indexes for all elastic searchable models
+     config.before :each, elasticsearch: true do
+      ActiveRecord::Base.descendants.each do |model|
+        if model.respond_to?(:__elasticsearch__)
+          begin
+        
+            ##
+            # This took a long time to figure out. Create a new client for the test object and 
+            # set the port to the test port, 9250.
+            model.__elasticsearch__.client = Elasticsearch::Client.new host: 'localhost:9250'
+          
+            model.__elasticsearch__.create_index!
+            model.__elasticsearch__.refresh_index!
+
+           ...
+           # rest of code
+           ...
 ```
