@@ -51,7 +51,7 @@ Your code coverage should be 100%, and the world should know! Lets put a badge o
 
 ```markdown
    [![Build Status](https://travis-ci.org/olendorf/hstore_elasticsearch_demo.svg?branch=develop)](https://travis-ci.org/olendorf/hstore_elasticsearch_demo)
-    [![Coverage Status](https://coveralls.io/repos/github/olendorf/hstore_elasticsearch_demo/badge.svg?branch=develop)](https://coveralls.io/github/olendorf/hstore_elasticsearch_demo?branch=develop)
+   [![Coverage Status](https://coveralls.io/repos/github/olendorf/hstore_elasticsearch_demo/badge.svg?branch=develop)](https://coveralls.io/github/olendorf/hstore_elasticsearch_demo?branch=develop)
  
 ```
     
