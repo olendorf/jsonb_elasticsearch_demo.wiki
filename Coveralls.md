@@ -8,8 +8,28 @@ Coveralls is a great service that does does test coverage for you. Once you have
 Add this line to your Gemfile
 
 ```ruby
+    # Gemfile
+
     gem 'coveralls', require: false
 ```
 
 And `bundle install`
 
+According to the documentation this step is optional but recommended. Create a file called `.coveralls.yml` and add this line
+
+```yml
+    # .coveralls.yml
+
+    service_name: travis-ci
+```
+
+In your `spec/rails_helper.rb` or `spec/spec_helper.rb` add these two lines. 
+
+```ruby
+    # spec_helper.rb
+    require 'coveralls'
+    Coveralls.wear!
+```
+
+Thats it! If you run your tests, you'll get some messaging that Coveralls is active, but not sending data because its not in a CI environment. If you push your code up to Github, it should start tracking statistics. I switched my Travis CI to run on pushes and checked that it was all working.
+    
