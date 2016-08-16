@@ -33,7 +33,16 @@ test:
 
 If you commit that and push it up to your Github repository it should be green. 
 
-As you probably noticed, it can take a long time to run. If you don't want it running on every push you can click on the settings (the horizontal bars on the top right) and turn off build on pushes. That will set it so it only build on pull requests. Also, if you follow the pull request comments, you can see that your Github repo is providing updates from Travis CI.
+As you probably noticed, it can take a long time to run. If you don't want it running on every push you can click on the settings (the horizontal bars on the top right) and turn off build on pushes. That will set it so it only build on pull requests. Also, if you follow the pull request comments, you can see that your Github repo is providing updates from Travis CI. Or you could filter branches, which will be my solution. Add the following lines to your `.travis.yml` file.
+
+```yml
+    branches:
+      only: 
+        - master
+        - develop
+```
+
+Now you should only be tracking the master branch, develop branch and any pull requests to develop or master.
 
 ```bash
     $ git add -A
