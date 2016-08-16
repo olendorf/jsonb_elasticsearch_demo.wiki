@@ -32,4 +32,26 @@ In your `spec/rails_helper.rb` or `spec/spec_helper.rb` add these two lines.
 ```
 
 Thats it! If you run your tests, you'll get some messaging that Coveralls is active, but not sending data because its not in a CI environment. If you push your code up to Github, it should start tracking statistics. I switched my Travis CI to run on pushes and checked that it was all working.
+
+You probably didn't get 100% coverage. In my case it is pulling files from `spec/support` and also `spec/factories` that probably shouldn't be included. Coveralls works with SimpleCov to filter these out. Require simplecov above your coveralls require.
+
+```ruby
+    # spec_helper.rb
+    require 'simplecov'
+    require 'coveralls'
+    
+    SimpleCov.formatter = Coveralls::SimpleCov::Formatter
+    SimpleCov.start do
+      add_filter 'spec/support'
+      add_filter 'spec/factories'
+    end  
+```
+
+Your code coverage should be 100%, and the world should know! Lets put a badge on our README. While were at it, we can add one for Travis CI as well. The process is about the same for both. Go to the service and repository you want. You should see a badge there. Click at and copy the code for Markdown (assuming that is what you are using) and paste the code into your README. One thing to note, is you have to pick the branch you want to track on this badge. I am choosing the **_develop_** branch.
+
+```markdown
+   [![Build Status](https://travis-ci.org/olendorf/hstore_elasticsearch_demo.svg?branch=develop)](https://travis-ci.org/olendorf/hstore_elasticsearch_demo)
+    [![Coverage Status](https://coveralls.io/repos/github/olendorf/hstore_elasticsearch_demo/badge.svg?branch=develop)](https://coveralls.io/github/olendorf/hstore_elasticsearch_demo?branch=develop)
+ 
+```
     
