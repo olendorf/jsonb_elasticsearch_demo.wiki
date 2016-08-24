@@ -68,7 +68,7 @@ To use JSONB you need at least postgresql 9.4. At the time of writing Cloud 9 co
 ```bash
     $ sudo apt-get --purge remove postgresql\*  # Don't do this if you have existing data without backing everything up.
     $ sudo apt-get update
-    $ pgstart`
+    $ pgstart
     # Starting PostgreSQL 9.4 database server
      # ...done.
 ```
