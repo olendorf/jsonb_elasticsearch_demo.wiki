@@ -63,11 +63,14 @@ Edit your `~/.profile` by typing this in your terminal. Also add aliases for sto
    $ source ~/.bashrc
 ```
 
-In your terminal type `$ pgstart`, you should see something like
+To use JSONB you need at least postgresql 9.4. At the time of writing Cloud 9 comes with 9.3. To update it run the following commands
 
 ```bash
-    * Starting PostgreSQL 9.3 database server
-   ...done.
+    $ sudo apt-get --purge remove postgresql\*  # Don't do this if you have existing data without backing everything up.
+    $ sudo apt-get update
+    $ pgstart`
+    # Starting PostgreSQL 9.4 database server
+     # ...done.
 ```
 
 Create a database user with these credentials.
