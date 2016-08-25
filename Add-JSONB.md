@@ -126,3 +126,4 @@ It fails as expected, so now lets write a custom serializer.
     end
 ```
 
+Our JSONB is working as expected. Commit changes, push etc.
