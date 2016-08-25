@@ -320,6 +320,13 @@ You may have noticed the elasticsearch tests are really slow. We can tweak it to
     end
 ```
 
+Now we can control what tests are run as follows. Note. You will need to add `fast: true` to all your default tests now otherwise they won't run. 
+
+```bash
+    $ spring rspec #runs only tests tagged as fast.
+    $ spring rspec --tag slow # runs slow and fast tests
+```
+
 ```bash
     $ git add -A
     $ git push origin elasticsearch-#5
