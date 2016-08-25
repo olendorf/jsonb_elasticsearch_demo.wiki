@@ -270,6 +270,56 @@ This was a red flag. As I probed around I got failures and couldn't find anythin
 
 Elasticsearch should be functional now. Of course there is much more work to be done creating indexing and search strategies. Visit the [elasticsearch-rails](https://github.com/elastic/elasticsearch-rails) for more information. At this point you can commit, push as needed. Merge or submit a pull request as your workflow expects.
 
+You may have noticed the elasticsearch tests are really slow. We can tweak it to make it possible to only run those tests when needed. Edit these files as shown.
+
+```ruby
+    # spec/spec_helper.rb
+    RSpec.configure do |config|
+      config.order = :random
+      config.filter_run fast: true   # only run the fast tests by default.
+    end
+
+
+    # spec/models/chuck_norris_spec.rb
+    require 'rails_helper'
+    
+    # The fast: true tag allows us to set it up to run only these
+    # tests by default.
+    RSpec.describe ChuckNorris, fast: true, type: :model do
+      it { should respond_to :kungfu }
+      
+      let(:charles) { create :chuck_norris }
+      
+      describe 'accessing the data with indifferent access' do
+        it 'should index with a string as the key' do
+          expect(charles.kungfu['fact']).to be_a_kind_of String
+        end
+        it 'should index with a symbol as the key' do
+          expect(charles.kungfu[:fact]).to be_a_kind_of String
+        end
+      end
+    end
+    
+    
+    # Make sure and add elasticsearch: true. The slow tag allows us to run these only when needed.
+    RSpec.describe ChuckNorris, slow: true, elasticsearch: true, type: :model do
+    
+    
+      describe 'elasticsearch indexing' do
+        it 'should index the model into elasticsearch' do
+          record = create :chuck_norris   # create a record
+          ChuckNorris.import  # import the record
+    
+          ChuckNorris.__elasticsearch__.refresh_index!  # make sure the index is up to date
+    
+          terms = record.kungfu[:fact].split(' ')  # so we can search on a single term.
+          expect(ChuckNorris.search(terms.sample).records.length).to eq 1
+        end
+    
+      end
+    end
+```
+
 ```bash
     $ git add -A
     $ git push origin elasticsearch-#5
