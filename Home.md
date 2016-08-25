@@ -6,7 +6,7 @@ I would generally do it in the order presented, although its not always required
 3. [[Postgresql-and-HSTORE|Postgresql-and-HSTORE]]
 4. [[RSpec Testing|RSpec-Testing]]
 5. Create a [[A Test Model|A-Test-Model]]
-6. [[Add HSTORE|Add-HSTORE]]
+6. [[Add JSONB|Add-JSONB]]
 7. [[Elasticsearch|Elasticsearch]]
 8. [[Travis CI|Travis-CI]]
 9. [[Coveralls|Coveralls]]
