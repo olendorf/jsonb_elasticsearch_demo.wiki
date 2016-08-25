@@ -38,7 +38,7 @@ This installation works on Debian Linux. To install Elasticsearch, first get the
     $ sudo service elasticsearch stop # stops service
 ```
 
-You may also need to copy config files and a script directory. If you get errors about `elasticsearch.yml` or `logging.yml` or errors about a `script` directory look for them in `/etc/elasticsearch` and copy them over to `/usr/share/elasticsearch/config` or wherever your installation is. You may also need to tweak the permissions.
+You may also need to copy config files and a script directory. If you get errors about `elasticsearch.yml` or `logging.yml` or errors about a `script` directory look for them in `/etc/elasticsearch` and copy them over to `/usr/share/elasticsearch/config` or wherever your installation is. You may also need to tweak the permissions. So that your daemon can run it. I cheated and just gave those two files full perms.
 
 
 ## Rails Integration
@@ -65,6 +65,13 @@ To integrate Elasticsearch with rails we'll be using the [elasticsearch-rails ge
 ```
 
 Run `bundle install`. 
+
+You need to tell Rails where to find your Elasticsearch. This is documented in the [elasticsearch-extensions README](https://github.com/elastic/elasticsearch-ruby/tree/master/elasticsearch-extensions), but doesn't really scream out at you. You need to set an environmental variable.
+
+```bash
+    $ echo "export TEST_CLUSTER_COMMAND=/usr/share/elasticsearch/bin/elasticsearch" >> ~/.profile 
+    $ source ~/.profile
+```
 
 There were a lot of details to work out, so I'll use TDD and work through the process RSpec failure by RSpec failure. First lets update `spec/models/chuck_norris_spec.rb` to include this chunk of code.
 
