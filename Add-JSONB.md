@@ -16,3 +16,25 @@ Open up the migration it produces and edit it to look like this.
       end
     end
 ```
+
+Run your migration 
+
+```bash
+    $ rake db:migrate
+```
+
+If you open your rails console and play with it, you can see something like this.
+
+```ruby
+    > c = ChuckNorris.new
+    => #<ChuckNorris id: nil, created_at: nil, updated_at: nil, kungfu: "{}"> 
+
+    > c.kungfu = {fact: Faker::ChuckNorris.fact, knockouts: 10 }
+    => {:fact=>"Chuck Norris doesn't need the cloud to scale his applications, he uses his laptop.", :knockouts=>10} 
+    # Your fact will vary
+
+    > c.save
+    # (2.9ms)  BEGIN
+    #   SQL (0.9ms)  INSERT INTO "chuck_norrises" ("created_at", "updated_at", "kungfu") VALUES ($1, $2, $3) RETURNING     "id"  [["created_at", 2016-08-25 17:45:41 UTC], ["updated_at", 2016-08-25 17:45:41 UTC], ["kungfu", "{\"fact\":\"Chuck Norris doesn't need the cloud to scale his applications, he uses his laptop.\",\"knockouts\":10}"]]
+    # (3.4ms)  COMMIT
+    => true 
