@@ -89,7 +89,7 @@ There were a lot of details to work out, so I'll use TDD and work through the pr
         
          ChuckNorris.__elasticsearch__.refresh_index!  # make sure the index is up to date
        
-          terms = record.kungfu.fact.split(' ')  # so we can search on a single term.
+          terms = record.kungfu[:fact].split(' ')  # so we can search on a single term.
           expect(ChuckNorris.search(terms.sample).records.length).to eq 1
         end
         
@@ -218,12 +218,12 @@ Our test clusters started, but we need to fix our model as described in the docu
 
 ```ruby
     # app/models/chuck_norris.rb
-    class ChuckNorris < ActiveRecord::Base
+    class ChuckNorris < ApplicationRecord
   
-      include Elasticsearch::Model  # elasticsearch model methods
+      include Elasticsearch::Model
+      include Elasticsearch::Model::Callbacks   # Automatically indexes objects
   
-      serialize :kungfu, Schemas::ChuckNorrisKungfu
-    
+      serialize :kungfu, HashSerializer
     end
 ```
 
