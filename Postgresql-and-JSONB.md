@@ -84,7 +84,6 @@ In Postgresql...
 ```pgsql
     postgres=# CREATE USER username SUPERUSER PASSWORD 'password';
     # -> CREATE ROLE
-    postgres=# \q
 ```
 
 The default encoding is not UNICODE, so change the template to add that.
