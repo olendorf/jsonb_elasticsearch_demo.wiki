@@ -110,26 +110,6 @@ The default encoding is not UNICODE, so change the template to add that.
     template1=# \q
 ```
 
-We finally get to HSTORE. If you don't know what that is, it allows you to use Postgresql like a documents store such as MongoDB. If you are already using Postgresql, it means one less piece of technology to manage, and according to [this review](http://www.enterprisedb.com/postgres-plus-edb-blog/marc-linster/postgres-outperforms-mongodb-and-ushers-new-developer-reality), out performs MondoDB.
-
-HSTORE requires adding an extension. I had to first update my apt-get repositories, then install the extension. Finally I added HSTORE to my template, so that all databases get the extension. Thanks to these two sites for helping.
-
-- [Enabling hstore for new postgresql](https://gist.github.com/terryjray/3296171)
-- [PostgreSQL error: type 'hstore' does not exist](http://clarkdave.net/2012/09/postgresql-error-type-hstore-does-not-exist/)
-
-In your terminal (no need to connect to Postgresql)
-
-```bash
-    $ sudo apt-get update                               # may not be necessary, but can't hurt
-    # -> lots of stuff
-
-    $ sudo apt-get install postgresql-contrib           # Has HSTORE extension
-    $ -> lots of stuff. Say yes when it asks to continue.
-
-    $ psql template1 -c 'create extension hstore;'
-    # -> CREATE EXTENSION
-```
-
 That should be it. I install Rspec first, but you could create a test model now to test it. But you should at least commit and push your changes.
 
 ```bash
