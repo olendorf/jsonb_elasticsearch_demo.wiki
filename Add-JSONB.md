@@ -65,3 +65,64 @@ RSpec.describe ChuckNorris, type: :model do
   end
 end
 ```
+
+We also need to update our factory.
+
+`spec/factories/chuck_norrises_factory.rb`
+```ruby
+FactoryGirl.define do
+  factory :chuck_norris do
+    kungfu { {fact: Faker::ChuckNorris.fact, knockouts: rand(1..100)} }
+  end
+end
+```
+
+And run our tests 
+
+```bash
+    $ spring rspec
+    # Running via Spring preloader in process 10770
+    # 
+    # ChuckNorris
+    #   should respond to #kungfu
+    #   accessing the data with indifferent access
+    #     should index with a string as the key
+    #     should index with a symbol as the key (FAILED - 1)
+    # 
+    # Failures:
+    # 
+    #   1) ChuckNorris accessing the data with indifferent access should index with a symbol as the key
+    #      Failure/Error: expect(charles.kungfu[:fact]).to be_a_kind_of String
+    #        expected nil to be a kind of String
+    #      # ./spec/models/chuck_norris_spec.rb:13:in `block (3 levels) in <top (required)>'
+    #      # /usr/local/rvm/gems/ruby-2.3.0/gems/spring-commands-rspec-1.0.4/lib/spring/commands/rspec.rb:18:in `call'
+    #      # -e:1:in `<main>'
+    # 
+    # Finished in 0.85774 seconds (files took 1.64 seconds to load)
+    # 3 examples, 1 failure
+    # 
+    # Failed examples:
+    # 
+    # rspec ./spec/models/chuck_norris_spec.rb:12 # ChuckNorris accessing the data with indifferent access should index with a symbol as the key
+```
+
+It fails as expected, so now lets write a custom serializer.
+
+```ruby
+    # app/models/chuck_norris.rb
+    class ChuckNorris < ApplicationRecord
+      serialize :kungfu, HashSerializer
+    end
+
+    # app/serializers/hash_serializer.rb
+    class HashSerializer
+      def self.dump(hash)
+        hash.to_json
+      end
+
+      def self.load(hash)
+        (hash || {}).with_indifferent_access
+      end
+    end
+```
+
