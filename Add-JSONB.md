@@ -38,3 +38,30 @@ If you open your rails console and play with it, you can see something like this
     #   SQL (0.9ms)  INSERT INTO "chuck_norrises" ("created_at", "updated_at", "kungfu") VALUES ($1, $2, $3) RETURNING     "id"  [["created_at", 2016-08-25 17:45:41 UTC], ["updated_at", 2016-08-25 17:45:41 UTC], ["kungfu", "{\"fact\":\"Chuck Norris doesn't need the cloud to scale his applications, he uses his laptop.\",\"knockouts\":10}"]]
     # (3.4ms)  COMMIT
     => true 
+
+    > c.kungfu
+    => {"fact"=>"Chuck Norris doesn't need the cloud to scale his applications, he uses his laptop.", "knockouts"=>10} 
+
+```
+
+Notice the keys are string. To make it a little easier to work with we can write a custom serializer. First, we write some tests.
+
+`spec/models/chuck_norris_spec.rb`
+```ruby
+require 'rails_helper'
+
+RSpec.describe ChuckNorris, type: :model do
+  it { should respond_to :kungfu }
+  
+  let(:charles) { create :chuck_norris }
+  
+  describe 'accessing the data with indifferent access' do
+    it 'should index with a string as the key' do
+      expect(charles.kungfu['fact']).to be_a_kind_of String
+    end
+    it 'should index with a symbol as the key' do
+      expect(charles.kungfu[:fact]).to be_a_kind_of String
+    end
+  end
+end
+```
