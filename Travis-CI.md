@@ -5,7 +5,7 @@
     $ git push origin 
 ```
 
-In a few seconds or so you should see that your build failed to pass because there is no `.travis.yml` file. So lets add that. There were issues with the pre-installed version of Elasticsearch. Installing a different version and moving files around may be ham-handed but works.
+In a few seconds or so you should see that your build failed to pass because there is no `.travis.yml` file. So lets add that. There were issues with the pre-installed version of Elasticsearch. Installing a different version and moving files around may be ham-handed but works.  Finally, to make sure we run the slow elastic search tests we make sure and run rspec with the correct tags.
 
 ```yml
 language: ruby
@@ -26,9 +26,7 @@ before_script:
   - sudo cp /etc/elasticsearch/logging.yml /usr/share/elasticsearch/config
   - psql -c 'create database app_test;' -U postgres
   - sleep 10 # To make sure Elasticsearch instance is ready
-test:
-  adapter: postgresql
-  database: app_test
+script: bundle exec rspec --tag slow   # we should run all the tests in CI
 ```
 
 If you commit that and push it up to your Github repository it should be green. 
@@ -36,6 +34,7 @@ If you commit that and push it up to your Github repository it should be green.
 As you probably noticed, it can take a long time to run. If you don't want it running on every push you can click on the settings (the horizontal bars on the top right) and turn off build on pushes. That will set it so it only build on pull requests. Also, if you follow the pull request comments, you can see that your Github repo is providing updates from Travis CI. Or you could filter branches, which will be my solution. Add the following lines to your `.travis.yml` file.
 
 ```yml
+    # Add this to .travis.yml
     branches:
       only: 
         - master
