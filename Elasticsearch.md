@@ -129,6 +129,8 @@ To get a test cluster spun create a new file `spec/support/elasticsearch.rb`. Yo
         ActiveRecord::Base.descendants.each do |model|
           if model.respond_to?(:__elasticsearch__)
             begin
+              # Create a new client for the model, otherwise it continues to try and use port :9200
+              model.__elasticsearch__.client =  Elasticsearch::Client.new url: 'http://localhost:9250'
               model.__elasticsearch__.create_index!
               model.__elasticsearch__.refresh_index!
             rescue => Elasticsearch::Transport::Transport::Errors::NotFound
