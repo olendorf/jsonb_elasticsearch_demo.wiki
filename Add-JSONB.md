@@ -1,3 +1,8 @@
+```bash
+    $ git checkout -b jsonb-#4
+    $ git push origin jsonb-#4
+````
+
 To do this, we'll get rid of the two columns we defined earlier and use a single JSONB field to hold all the data. First create a migration.
 
 ```bash
