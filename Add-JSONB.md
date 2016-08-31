@@ -120,7 +120,11 @@ It fails as expected, so now lets write a custom serializer.
     end
 
     # app/serializers/hash_serializer.rb
+    ##
+    # Simple serializer for hashes so they are always given with indifferent access.
     class HashSerializer
+  
+      # Does nothing, but needed for completeness of the serializer.
       def self.dump(hash)
         hash
       end
