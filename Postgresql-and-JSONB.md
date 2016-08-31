@@ -21,7 +21,7 @@ Edit your Gemfile, removing `sqlite3` and adding `pg`.
 
 In your terminal `$ bundle install`
 
-Edit your database.yml. This assumes you will be using environmental variables for your credentials, which is more secure.
+Edit your `database.yml`. This assumes you will be using environmental variables for your credentials, which is more secure.
 ```yml
     ##
     # Allow more secure way of handling credentials as environmental variables
@@ -29,6 +29,8 @@ Edit your database.yml. This assumes you will be using environmental variables f
     # $ echo "export USERNAME=username" >> ~/.profile
     #
     # $ echo "export PASSWORD=password" >> ~/.profile
+
+    # database.yml
     default: &default
           adapter: postgresql
           encoding: unicode
