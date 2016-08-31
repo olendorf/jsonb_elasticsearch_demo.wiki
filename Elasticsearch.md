@@ -85,7 +85,6 @@ There were a lot of details to work out, so I'll use TDD and work through the pr
       describe 'elasticsearch indexing' do
         it 'should index the model into elasticsearch' do
           record = create :chuck_norris   # create a record
-          ChuckNorris.import  # import the record
         
          ChuckNorris.__elasticsearch__.refresh_index!  # make sure the index is up to date
        
