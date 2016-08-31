@@ -15,6 +15,8 @@ rvm:
 services:
   - postgresql
   - elasticsearch
+addons:
+  postgresql: "9.4"   # We need the more recent version of postgres
 before_install: 
   # Install a more recent version of elasticsearch, also couldn't find preinstaleld version 
   - curl -O https://download.elastic.co/elasticsearch/release/org/elasticsearch/distribution/deb/elasticsearch/2.3.5/elasticsearch-2.3.5.deb && sudo dpkg -i --force-confnew elasticsearch-2.3.5.deb && sudo service elasticsearch restart
