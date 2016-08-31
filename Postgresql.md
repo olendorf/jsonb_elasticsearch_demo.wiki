@@ -72,12 +72,14 @@ To use JSONB you need at least postgresql 9.4. At the time of writing Cloud 9 co
 
     # Need to do a few things to get it to work on Ubuntu 14.04 (trusty), Later versions should have postgresql 9.4 installed.
     $ sudo vim /etc/apt/sources.list.d/pgdg.list # need to create this file and edit it
-    # add this line "deb http://apt.postgresql.org/pub/repos/apt/ trusty-pgdg main" no quotes
+    # add this line 
+    deb http://apt.postgresql.org/pub/repos/apt/ trusty-pgdg main
+
     
     $ wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo apt-key add -
     # OK
     $ sudo apt-get update
-    $ sudo apt-get install 
+    $ sudo apt-get install postgresql-9.4
     $ pgstart
     # Starting PostgreSQL 9.4 database server
      # ...done.
@@ -125,7 +127,7 @@ That should be it. I install Rspec first, but you could create a test model now 
 ```bash
     # Assumes you are on the postgresql-#1 branch
     $ git add -A
-    $ git commit -m "postgresql and hstore added"
+    $ git commit -m "postgresql added"
     $ git push origin postgresql-#1 
 ```
 
