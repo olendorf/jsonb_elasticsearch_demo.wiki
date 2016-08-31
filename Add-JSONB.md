@@ -122,7 +122,7 @@ It fails as expected, so now lets write a custom serializer.
     # app/serializers/hash_serializer.rb
     class HashSerializer
       def self.dump(hash)
-        hash.to_json
+        hash
       end
 
       def self.load(hash)
