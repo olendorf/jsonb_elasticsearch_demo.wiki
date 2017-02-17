@@ -62,7 +62,7 @@ In your terminal run the following.
     #    16:52:12 - INFO - rspec guard added to Guardfile, feel free to edit it
 ```
 
-Now you should have a new `rspec` directory and `rspec\rails_helper.rb` and `rspec\rspec_helper.rb`. Also if you Guardfile if you installed that. Open up `rspec\rails_helper.rb` and uncomment the line that autoloads files in `rspec\support`. As the warning text reads, this could slow things down. Seems to me the best thing to do is put things you always need here, and create another directory for resources, such as shared examples, that should not be required for every test. 
+Now you should have a new `rspec` directory and `rspec\rails_helper.rb` and `rspec\spec_helper.rb`. Also if you Guardfile if you installed that. Open up `rspec\rails_helper.rb` and uncomment the line that autoloads files in `rspec\support`. As the warning text reads, this could slow things down. Seems to me the best thing to do is put things you always need here, and create another directory for resources, such as shared examples, that should not be required for every test. 
 
 ```ruby
     # The following line is provided for convenience purposes. It has the downside
