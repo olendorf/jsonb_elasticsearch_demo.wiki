@@ -56,7 +56,7 @@ Edit your `~/.profile` by typing this in your terminal. Also add aliases for sto
 ```bash
    # User appropriate username and password.
    $ echo "export USERNAME=username" >> ~/.profile
-   $ echo "export USERNAME=password" >> ~/.profile
+   $ echo "export PASSWORD=password" >> ~/.profile
    $ source ~/.profile
 
    # Cloud 9 free version stops your db after you are off for a bit. This is very handy.
