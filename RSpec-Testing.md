@@ -105,7 +105,7 @@ Create a new file `rspec/support/database_cleaner.rb` and add the following code
     #   gem 'database_cleaner'
     # end
     
-    # 2. IMPORTANT! Delete the "config.use_transactional_fixtures = ..." line 
+    # 2. IMPORTANT! Comment out the "config.use_transactional_fixtures = ..." line 
     #    in spec/rails_helper.rb (we're going to configure it in this file you're
     #    reading instead).
     
