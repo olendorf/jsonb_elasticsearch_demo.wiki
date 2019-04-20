@@ -2,6 +2,6 @@ This is easy enough. The instructions here are for the Ubuntu server. If you pre
 
 You will get a nice IDE and a Ubuntu Linux VM. Pretty much anything you can do in Ubuntu you can do here.
 
-TOC: 
+[[Home|Home]]              
 
 Next: [[Versioning-With-Github|Versioning-With-Github]]
