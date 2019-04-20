@@ -1,7 +1,7 @@
 # Typical Tasks
 I would generally do it in the order presented, although its not always required.
 
-1. [[Cloud 9 Setup|Cloud-9-Setup]] **NOTE: Cloud 9 is no longer a thing. Will update to AWS Cloud9 Soon**
+1. [[AWS Cloud9 Setup|AWS-Cloud9-Setup]] **NOTE: Cloud 9 is no longer a thing. Will update to AWS Cloud9 Soon**
 2. [[Versioning-With-Github|Versioning-With-Github]]
 3. [[Postgresql|Postgresql]]
 4. [[RSpec Testing|RSpec-Testing]]
